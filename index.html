@@ -643,11 +643,7 @@
                         <p>Began babbling and making "coo" sounds at 4 months.</p>
                     </div>
                     
-                    <div class="milestone-card">
-                        <i class="fas fa-utensils"></i>
-                        <h3>First Solids</h3>
-                        <p>Tried his first spoonful of rice cereal at 5 months.</p>
-                    </div>
+                   
                 </div>
             </div>
         </div>
@@ -691,28 +687,7 @@
         </div>
     </section>
 
-    <!-- Memory Jar -->
-    <div class="container">
-        <div class="memory-jar">
-            <div class="jar-content">
-                <h2 class="section-title">Memory Jar</h2>
-                <p>Leave a special message for our little one to read when he's older</p>
-                
-                <form class="memory-form" id="memoryForm">
-                    <input type="text" id="memoryName" placeholder="Your Name" required>
-                    <textarea id="memoryMessage" placeholder="Your special message..." required></textarea>
-                    <button type="submit" class="btn">Add to Memory Jar</button>
-                </form>
-                
-                <button class="btn view-memories-btn" id="viewMemoriesBtn">View All Memories</button>
-                
-                <div class="memory-viewer" id="memoryViewer">
-                    <h3>Messages for Zaviyar</h3>
-                    <div id="memoriesContainer"></div>
-                </div>
-            </div>
-        </div>
-    </div>
+    
 
     <!-- Timeline -->
     <section class="timeline-section">
@@ -809,73 +784,10 @@
     </footer>
 
     <script>
-        // Memory jar functionality
-        const memoryForm = document.getElementById('memoryForm');
-        const viewMemoriesBtn = document.getElementById('viewMemoriesBtn');
-        const memoryViewer = document.getElementById('memoryViewer');
-        const memoriesContainer = document.getElementById('memoriesContainer');
+       
+       
         
-        // Load existing memories from localStorage
-        let memories = JSON.parse(localStorage.getItem('zaviyarMemories')) || [];
-        
-        function saveMemory(name, message) {
-            const newMemory = {
-                name: name,
-                message: message,
-                date: new Date().toLocaleDateString()
-            };
-            
-            memories.push(newMemory);
-            localStorage.setItem('zaviyarMemories', JSON.stringify(memories));
-            
-            // Update the display
-            displayMemories();
-            
-            return newMemory;
-        }
-        
-        function displayMemories() {
-            memoriesContainer.innerHTML = '';
-            
-            if (memories.length === 0) {
-                memoriesContainer.innerHTML = '<p>No memories yet. Be the first to add one!</p>';
-                return;
-            }
-            
-            // Display memories in reverse order (newest first)
-            memories.slice().reverse().forEach(memory => {
-                const memoryElement = document.createElement('div');
-                memoryElement.className = 'memory-item';
-                memoryElement.innerHTML = `
-                    <div class="memory-author">${memory.name}</div>
-                    <div class="memory-text">"${memory.message}"</div>
-                    <div class="memory-date">${memory.date}</div>
-                `;
-                memoriesContainer.appendChild(memoryElement);
-            });
-        }
-        
-        memoryForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const name = document.getElementById('memoryName').value;
-            const message = document.getElementById('memoryMessage').value;
-            
-            if (name && message) {
-                saveMemory(name, message);
-                alert(`Thank you, ${name}! Your message has been added to Zaviyar's memory jar. ❤️`);
-                this.reset();
-                
-                // Show the memory viewer after adding a message
-                memoryViewer.style.display = 'block';
-            }
-        });
-        
-        viewMemoriesBtn.addEventListener('click', function() {
-            displayMemories();
-            memoryViewer.style.display = 'block';
-            memoryViewer.scrollIntoView({ behavior: 'smooth' });
-        });
+       
         
         // Gallery caption animation
         const galleryItems = document.querySelectorAll('.gallery-item');
